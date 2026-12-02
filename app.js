@@ -653,6 +653,34 @@ if (pagina === "entrar")
   $("#esqueci").onclick = () =>
     ($("#erro").textContent =
       "Simulação: a senha fica salva só neste navegador. Se não lembrar, crie uma nova conta em Registrar.");
+const formataZap = (v) => {
+  let d = String(v).replace(/\D/g, "");
+  if (d.length > 11 && d.startsWith("55")) d = d.slice(2);
+  d = d.slice(0, 11);
+  if (!d) return "";
+  if (d.length <= 2) return "(" + d;
+  const ddd = "(" + d.slice(0, 2) + ") ";
+  if (d.length <= 6) return ddd + d.slice(2);
+  return d.length <= 10
+    ? ddd + d.slice(2, 6) + "-" + d.slice(6)
+    : ddd + d.slice(2, 7) + "-" + d.slice(7);
+};
+const mascaraZap = (inp) => {
+  if (!inp) return;
+  inp.setAttribute("inputmode", "numeric");
+  inp.setAttribute("maxlength", "15");
+  inp.setAttribute("pattern", "\\(\\d{2}\\) \\d{4,5}-\\d{4}");
+  inp.setAttribute("title", "Use o formato (12) 34567-8901");
+  inp.value = formataZap(inp.value);
+  inp.addEventListener("input", (e) => {
+    const apagando = e.inputType && e.inputType.startsWith("delete");
+    let novo = formataZap(inp.value);
+    if (apagando && /[\s\-)(]$/.test(inp.value)) novo = formataZap(inp.value.replace(/\D$/, ""));
+    inp.value = novo;
+  });
+};
+if (pagina === "registrar") mascaraZap($("#r-zap"));
+if (pagina === "configuracoes") mascaraZap($("#zap"));
 if (pagina === "registrar")
   $("#f-registrar").onsubmit = (e) => {
     e.preventDefault();
@@ -688,7 +716,7 @@ if (pagina === "configuracoes" && U) {
     enche = () => {
       f.nome.value = U.nome;
       f.email.value = U.email;
-      f.zap.value = U.zap;
+      f.zap.value = formataZap(U.zap);
     };
   enche();
   f.onsubmit = (e) => {
