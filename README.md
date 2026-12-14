@@ -35,6 +35,13 @@
 ## 👥 Equipe de desenvolvimento
 <br>
 
+<h2>David - PO, Tech Lead, Tester, Dev &  Designer</h2>
+
+<h2>Joel - Scrum Master,  Dev & Designer </h2>
+
+<h2>Hillary - Designer, 
+Tester & Dev </h2>
+
 
 
 
